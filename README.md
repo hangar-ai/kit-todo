@@ -81,7 +81,7 @@ badge through them.
   another marker as sent.
 - **An opening refused by `preview.show` says so**, rather than naming `panes.send`.
 
-What a native tab cannot do (docs/native/kits-native.md in Hangar's repository):
+What a native tab cannot do ([Hangar's documentation](https://hangarai.dev/docs)):
 
 - **Select text with the pointer.** A comment or a path cannot be selected; copy it from the file
   (**Ouvrir**).
@@ -105,14 +105,12 @@ scripts/check-native.sh        # the committed module is built from the committe
 Hangar runs the `.wasm` a kit ships and never builds one, so `tabs/todo.wasm` is committed, in the
 commit that changes `native/`. The build puts a hash of `native/Cargo.toml`, `Cargo.lock` and `src/`
 in the module, and `check-native.sh` (no Rust needed, run by CI first) fails when it is not the
-hash of the sources next to it. The SDK is `hangar-kit-sdk` from the `feat/native-rust` branch of
-<https://github.com/hangar-ai/hangar>, pinned by `native/Cargo.lock` until a release tag holds it.
+hash of the sources next to it. The SDK is `hangar-kit-sdk` from
+<https://github.com/hangar-ai/kit-sdk>, at the tag `native/Cargo.toml` names, pinned by `native/Cargo.lock`.
 The paths of the machine that built it are replaced in the module, so it holds nothing personal.
 
 To try it: link this folder in Settings → Kits of a native Hangar, open the tab, and after each
-build reload the tab from its bar; or `cargo run -p hangar-kit-host --example preview --
-tabs/todo.wasm` in Hangar's repository, a pretend Hangar that does not run commands (the tab then
-shows its failed-scan state).
+build reload the tab from its bar.
 
 ## Tests and fixtures
 
